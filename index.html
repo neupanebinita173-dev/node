@@ -1,0 +1,716 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting Started with Node.js | My Blog</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f8fc;
+    color: #252b3a;
+    line-height: 1.8;
+}
+
+header {
+    background: #ffffff;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #0000000d;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #26865e;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #26865e;
+}
+
+.hero {
+    background: linear-gradient(120deg, #102d25, #237b56);
+    color: white;
+    padding: 75px 10%;
+    text-align: center;
+}
+
+.tag {
+    background: #ffffff25;
+    display: inline-block;
+    padding: 5px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #e1eee7;
+}
+
+.meta {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #d6e9df;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 35px;
+    align-items: start;
+}
+
+.article {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.article h2 {
+    color: #247a55;
+    margin-top: 35px;
+    margin-bottom: 12px;
+    font-size: 25px;
+    scroll-margin-top: 90px;
+}
+
+.article h3 {
+    margin-top: 20px;
+    margin-bottom: 8px;
+    color: #34443b;
+}
+
+.article p {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.article ul, .article ol {
+    padding-left: 25px;
+    margin-bottom: 18px;
+    color: #555;
+}
+
+.article li {
+    margin-bottom: 7px;
+}
+
+.node-image {
+    background: #e8f5ee;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 25px 0;
+}
+
+.node-image .node {
+    font-size: 65px;
+    font-weight: bold;
+    color: #39865c;
+}
+
+.node-image p {
+    margin: 0;
+    color: #35634a;
+}
+
+code {
+    background: #edf3ef;
+    color: #177447;
+    padding: 3px 7px;
+    border-radius: 4px;
+}
+
+pre {
+    background: #18251f;
+    color: #d7f5df;
+    padding: 22px;
+    border-radius: 9px;
+    overflow-x: auto;
+    margin: 18px 0;
+    line-height: 1.7;
+}
+
+pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+}
+
+.note {
+    background: #eaf6ef;
+    border-left: 4px solid #26865e;
+    padding: 15px 18px;
+    margin: 20px 0;
+    color: #365744;
+}
+
+.sidebar {
+    position: sticky;
+    top: 95px;
+}
+
+.side-card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.side-card h3 {
+    color: #267b55;
+    margin-bottom: 12px;
+}
+
+.side-card a {
+    display: block;
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+    padding: 5px 0;
+}
+
+.side-card a:hover {
+    color: #26865e;
+}
+
+.author {
+    text-align: center;
+}
+
+.author-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #e3f3e9;
+    color: #278356;
+    font-size: 30px;
+    display: grid;
+    place-items: center;
+    margin: auto auto 12px;
+}
+
+footer {
+    background: #172b22;
+    color: white;
+    text-align: center;
+    padding: 28px;
+    margin-top: 60px;
+}
+
+footer a {
+    color: #a9e3bf;
+    text-decoration: none;
+}
+
+.top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #278356;
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 50%;
+}
+
+@media(max-width: 800px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .article {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+<header>
+    <div class="logo">My Blog.</div>
+    <nav>
+        <a href="#top">Home</a>
+        <a href="#introduction">Introduction</a>
+        <a href="#features">Features</a>
+        <a href="#installation">Installation</a>
+        <a href="#conclusion">Conclusion</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <span class="tag">WEB DEVELOPMENT • TECHNOLOGY</span>
+    <h1>Getting Started with Node.js</h1>
+    <p>
+        Learn what Node.js is, how it works, its important
+        features, installation process, and how to build
+        your first server-side application.
+    </p>
+    <div class="meta">
+        By BCA 6th Semester Student | 1 December 2026 | 8 min read
+    </div>
+</section>
+
+<div class="container">
+
+<main class="article">
+
+<p>
+    Technology is continuously changing the world of web
+    development. Modern websites require fast, scalable,
+    and efficient applications. Node.js is one of the
+    technologies that helps developers build such applications.
+</p>
+
+<div class="node-image">
+    <div class="node">NODE.JS</div>
+    <p>JavaScript Runtime Environment</p>
+</div>
+
+<h2 id="introduction">1. What is Node.js?</h2>
+
+<p>
+    Node.js is an open-source, cross-platform JavaScript
+    runtime environment that allows developers to execute
+    JavaScript code outside a web browser.
+</p>
+
+<p>
+    Normally, JavaScript is used inside web browsers to
+    create interactive websites. However, Node.js makes it
+    possible to use JavaScript on the server side as well.
+</p>
+
+<p>
+    With Node.js, developers can create web servers,
+    APIs, real-time applications, and backend systems
+    using JavaScript.
+</p>
+
+<div class="note">
+    <strong>Remember:</strong> Node.js is not a programming
+    language or a framework. It is a JavaScript runtime
+    environment.
+</div>
+
+<h2 id="history">2. History of Node.js</h2>
+
+<p>
+    Node.js was initially developed by Ryan Dahl and
+    released in 2009. It was designed to provide an
+    efficient way of handling multiple connections
+    without creating a separate thread for every request.
+</p>
+
+<p>
+    It uses Google's V8 JavaScript engine to execute
+    JavaScript code outside the browser.
+</p>
+
+<h2 id="features">3. Features of Node.js</h2>
+
+<h3>1. Asynchronous and Event-Driven</h3>
+<p>
+    Node.js can handle operations without waiting for
+    every task to finish. This helps applications
+    handle multiple requests efficiently.
+</p>
+
+<h3>2. Fast Execution</h3>
+<p>
+    Node.js uses the V8 JavaScript engine, which
+    compiles JavaScript into machine code for execution.
+</p>
+
+<h3>3. Cross-Platform</h3>
+<p>
+    Node.js works on different operating systems,
+    including Windows, Linux, and macOS.
+</p>
+
+<h3>4. Open Source</h3>
+<p>
+    Node.js is freely available, and developers
+    around the world contribute to its development.
+</p>
+
+<h3>5. Large Package Ecosystem</h3>
+<p>
+    Node.js provides npm (Node Package Manager),
+    which allows developers to install and manage
+    thousands of reusable packages.
+</p>
+
+<h2 id="working">4. How Does Node.js Work?</h2>
+
+<p>
+    Node.js uses an event-driven, non-blocking I/O model.
+    It can handle multiple client requests efficiently
+    using its event loop.
+</p>
+
+<ol>
+    <li>A client sends a request to the server.</li>
+    <li>Node.js receives and processes the request.</li>
+    <li>If an operation requires waiting, such as reading
+        a file, Node.js can delegate it.</li>
+    <li>Other requests can continue to be handled.</li>
+    <li>When the operation completes, its callback or
+        promise is processed.</li>
+    <li>The server sends the response to the client.</li>
+</ol>
+
+<div class="note">
+    <strong>Example:</strong> A website can serve multiple
+    users while waiting for database or file operations
+    to complete.
+</div>
+
+<h2 id="architecture">5. Architecture of Node.js</h2>
+
+<p>
+    Node.js follows a single-threaded event loop model
+    for executing JavaScript. It also uses supporting
+    system components and a thread pool for certain
+    asynchronous operations.
+</p>
+
+<ul>
+    <li><strong>V8 Engine:</strong> Executes JavaScript code.</li>
+    <li><strong>Event Loop:</strong> Coordinates callbacks
+        and asynchronous operations.</li>
+    <li><strong>libuv:</strong> Supports asynchronous I/O
+        and the event loop.</li>
+    <li><strong>Thread Pool:</strong> Handles certain
+        operations in the background.</li>
+    <li><strong>Node.js APIs:</strong> Provide modules
+        for files, networking, and other tasks.</li>
+</ul>
+
+<h2 id="installation">6. Installation of Node.js</h2>
+
+<p>
+    To start working with Node.js, you need to install
+    it on your computer.
+</p>
+
+<h3>Step 1: Visit the official website</h3>
+<p>
+    Open the official Node.js website:
+    <a href="https://nodejs.org/" target="_blank">
+        https://nodejs.org/
+    </a>
+</p>
+
+<h3>Step 2: Download Node.js</h3>
+<p>
+    Download the recommended LTS version for your
+    operating system.
+</p>
+
+<h3>Step 3: Install Node.js</h3>
+<p>
+    Open the downloaded installer and follow the
+    installation instructions.
+</p>
+
+<h3>Step 4: Verify Installation</h3>
+<p>
+    Open Command Prompt or VS Code terminal and type:
+</p>
+
+<pre><code>node -v</code></pre>
+
+<p>To check npm, type:</p>
+
+<pre><code>npm -v</code></pre>
+
+<p>
+    If version numbers appear, Node.js and npm
+    have been successfully installed.
+</p>
+
+<h2 id="npm">7. What is npm?</h2>
+
+<p>
+    npm stands for Node Package Manager. It is the
+    default package manager for Node.js and helps
+    developers install, update, and manage packages.
+</p>
+
+<p>Some useful npm commands are:</p>
+
+<pre><code>npm init
+
+npm install express
+
+npm install
+
+npm uninstall express</code></pre>
+
+<p>
+    npm makes it easier to reuse existing libraries
+    and develop applications faster.
+</p>
+
+<h2 id="example">8. Creating Your First Node.js Program</h2>
+
+<p>
+    Let's create a simple Node.js program that
+    displays a welcome message.
+</p>
+
+<h3>Step 1: Create a folder</h3>
+<p>Create a folder named <code>my-node-project</code>.</p>
+
+<h3>Step 2: Create a JavaScript file</h3>
+<p>Create a file named <code>app.js</code>.</p>
+
+<h3>Step 3: Write the following code</h3>
+
+<pre><code>console.log("Hello World!");
+
+console.log("Welcome to Node.js");
+
+console.log("Learning Node.js is fun!");</code></pre>
+
+<h3>Step 4: Run the program</h3>
+<p>Open the terminal in your project folder and type:</p>
+
+<pre><code>node app.js</code></pre>
+
+<h3>Output</h3>
+
+<pre><code>Hello World!
+Welcome to Node.js
+Learning Node.js is fun!</code></pre>
+
+<p>
+    Congratulations! You have successfully created
+    and executed your first Node.js program.
+</p>
+
+<h2 id="server">9. Creating a Simple Web Server</h2>
+
+<p>
+    Node.js also allows developers to create a web
+    server using its built-in HTTP module.
+</p>
+
+<pre><code>const http = require('http');
+
+const server = http.createServer((req, res) => {
+    res.writeHead(200, {
+        'Content-Type': 'text/html'
+    });
+
+    res.end('Hello! Welcome to my Node.js Server.');
+});
+
+server.listen(3000, () => {
+    console.log('Server running at http://localhost:3000');
+});</code></pre>
+
+<p>
+    Save the file as <code>server.js</code> and run:
+</p>
+
+<pre><code>node server.js</code></pre>
+
+<p>
+    Now open your browser and visit:
+    <code>http://localhost:3000</code>
+</p>
+
+<p>
+    You will see the welcome message displayed
+    in your browser.
+</p>
+
+<h2 id="applications">10. Applications of Node.js</h2>
+
+<ul>
+    <li>Real-time chat applications</li>
+    <li>Online shopping websites</li>
+    <li>REST API development</li>
+    <li>Streaming applications</li>
+    <li>Social media platforms</li>
+    <li>Backend development</li>
+    <li>Online gaming applications</li>
+</ul>
+
+<h2 id="advantages">11. Advantages of Node.js</h2>
+
+<ul>
+    <li>Fast JavaScript execution.</li>
+    <li>Supports asynchronous programming.</li>
+    <li>Uses JavaScript for frontend and backend.</li>
+    <li>Has a large developer community.</li>
+    <li>Provides many reusable packages through npm.</li>
+    <li>Suitable for many real-time applications.</li>
+</ul>
+
+<h2 id="disadvantages">12. Disadvantages of Node.js</h2>
+
+<ul>
+    <li>CPU-intensive tasks can block the event loop
+        if not handled appropriately.</li>
+    <li>Asynchronous programming can be difficult
+        for beginners to understand.</li>
+    <li>Package quality and security can vary.</li>
+    <li>Some applications require additional
+        architecture for complex processing.</li>
+</ul>
+
+<h2 id="conclusion">13. Conclusion</h2>
+
+<p>
+    Node.js is an important technology in modern web
+    development. It allows developers to use JavaScript
+    outside the browser and build scalable server-side
+    applications.
+</p>
+
+<p>
+    Its event-driven architecture, non-blocking I/O,
+    fast execution, and large npm ecosystem make it a
+    popular choice for backend development.
+</p>
+
+<p>
+    For students learning web development, Node.js is
+    a valuable technology to explore. Starting with
+    simple programs and gradually building web servers
+    is a great way to improve practical programming skills.
+</p>
+
+<h2 id="references">14. References</h2>
+
+<ul>
+    <li><a href="https://nodejs.org/en/learn"
+        target="_blank">Node.js Official Learning Resources</a></li>
+    <li><a href="https://nodejs.org/api/"
+        target="_blank">Node.js Documentation</a></li>
+    <li><a href="https://docs.npmjs.com/"
+        target="_blank">npm Documentation</a></li>
+    <li><a href="https://developer.mozilla.org/"
+        target="_blank">MDN Web Docs</a></li>
+</ul>
+
+<div class="note">
+    <strong>Thank you for reading!</strong>
+    Keep learning, keep practicing, and keep building
+    new projects with Node.js.
+</div>
+
+</main>
+
+<aside class="sidebar">
+
+    <div class="side-card">
+        <h3>📚 Table of Contents</h3>
+        <a href="#introduction">1. Introduction</a>
+        <a href="#history">2. History</a>
+        <a href="#features">3. Features</a>
+        <a href="#working">4. How it Works</a>
+        <a href="#architecture">5. Architecture</a>
+        <a href="#installation">6. Installation</a>
+        <a href="#npm">7. npm</a>
+        <a href="#example">8. First Program</a>
+        <a href="#server">9. Web Server</a>
+        <a href="#applications">10. Applications</a>
+        <a href="#advantages">11. Advantages</a>
+        <a href="#disadvantages">12. Disadvantages</a>
+        <a href="#conclusion">13. Conclusion</a>
+        <a href="#references">14. References</a>
+    </div>
+
+    <div class="side-card author">
+        <div class="author-icon">👩‍💻</div>
+        <h3>About the Author</h3>
+        <p>
+            BCA 6th Semester Student
+        </p>
+        <p>
+            Interested in programming, web development,
+            and learning new technologies.
+        </p>
+    </div>
+
+    <div class="side-card">
+        <h3>🌱 Keep Learning</h3>
+        <p>
+            Explore more technologies and improve
+            your coding skills every day.
+        </p>
+        <a href="https://nodejs.org/" target="_blank">
+            Learn Node.js →
+        </a>
+    </div>
+
+</aside>
+</div>
+
+<footer>
+    <p>© 2026 My Node.js Blog | Created for Learning</p>
+    <p>Designed with ❤️ by BCA 6th Semester Student</p>
+    <p><a href="#top">Back to Top ↑</a></p>
+</footer>
+
+<a class="top" href="#top">↑</a>
+
+</body>
+</html>
